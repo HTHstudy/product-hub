@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>구현 | Product Hub</title>
+<meta name="description" content="기획자, BE, FE의 산출물을 하나의 명세로 잇고, 명세가 바뀌면 담당자의 Claude Code가 바뀐 만큼 코드에 반영하게 하는 협업 도구">
+<meta property="og:title" content="구현 | Product Hub">
+<meta property="og:description" content="기획자, BE, FE의 산출물을 하나의 명세로 잇고, 명세가 바뀌면 담당자의 Claude Code가 바뀐 만큼 코드에 반영하게 하는 협업 도구">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://hthstudy.github.io/product-hub/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/fonts/pretendard.css">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">본문으로</a>
+<div class="shell">
+<aside class="sidebar">
+<a class="brand" href="index.html">Product Hub</a>
+<nav aria-label="전체 메뉴"><p>제품</p><ul><li><a href="index.html">소개</a></li><li><a href="why.html">AI가 바꾼 개발 과정</a></li><li><a href="roles.html">역할별로 달라진 일</a></li></ul><p>기능</p><ul><li><a href="planning.html">기획</a></li><li><a href="build.html" aria-current="page">구현</a></li><li><a href="collab.html">협업</a></li><li><a href="claude.html">Claude Code로 일하기</a></li><li><a href="mcp.html">MCP 도구</a></li><li><a href="start.html">시작하기와 FAQ</a></li></ul><p>만든 이야기</p><ul><li><a href="origin.html">명세로 정하기까지</a></li><li><a href="template.html">웹 템플릿과 하네스</a></li><li><a href="architecture.html">구조와 싱크 계산</a></li><li><a href="decisions.html">설계 판단</a></li><li><a href="speed.html">14초를 1초로</a></li><li><a href="cases.html">쓰면서 드러난 문제</a></li><li><a href="quality.html">품질과 남은 일</a></li></ul></nav>
+<p class="by">설계 · 개발 하태현<br><a href="https://github.com/HTHstudy">GitHub</a></p>
+</aside>
+<details class="mobile-nav"><summary><b>Product Hub</b><span>기능: 구현</span></summary><nav aria-label="전체 메뉴"><p>제품</p><ul><li><a href="index.html">소개</a></li><li><a href="why.html">AI가 바꾼 개발 과정</a></li><li><a href="roles.html">역할별로 달라진 일</a></li></ul><p>기능</p><ul><li><a href="planning.html">기획</a></li><li><a href="build.html" aria-current="page">구현</a></li><li><a href="collab.html">협업</a></li><li><a href="claude.html">Claude Code로 일하기</a></li><li><a href="mcp.html">MCP 도구</a></li><li><a href="start.html">시작하기와 FAQ</a></li></ul><p>만든 이야기</p><ul><li><a href="origin.html">명세로 정하기까지</a></li><li><a href="template.html">웹 템플릿과 하네스</a></li><li><a href="architecture.html">구조와 싱크 계산</a></li><li><a href="decisions.html">설계 판단</a></li><li><a href="speed.html">14초를 1초로</a></li><li><a href="cases.html">쓰면서 드러난 문제</a></li><li><a href="quality.html">품질과 남은 일</a></li></ul></nav></details>
+<div class="content">
+<main id="main" class="page page-build">
+  <section>
+    <h1>구현: 무엇을 다시 봐야 하는지 구분합니다</h1>
+    <p class="lead">레포마다 따라가야 할 것을 명세, 화면, 디자인 값으로 나눠 보여 줍니다. 모두 “바뀜”으로 묶지 않고, 지금 손댈 것과 나중에 봐도 되는 것을 가릅니다.</p>
+<figure class="real "><a href="assets/shots/build-screens.webp"><img src="assets/shots/build-screens.webp" alt="고객 앱의 구현 화면. 명세 8/9, 화면 3/5, 디자인 값 최신이 위에 있고 아래에 화면별 API 연결, 비교 결과, 반영 상태가 보인다" width="1800" height="1121" loading="lazy"></a><figcaption>구현 화면. 위에서 얼마나 따라왔는지 보고, 아래에서 화면마다 다음에 할 일을 찾습니다.</figcaption></figure>
+  </section>
+  <section>
+    <h2 class="sm">프로토타입과 실제 화면을 나란히</h2>
+    <p class="lead">같은 장면을 화면 구조로 비교해 문구, 배치, 스타일이 다른 곳을 찾습니다. 눈으로 틀린 그림을 찾지 않아도 되고, 어떤 값이 어떻게 다른지 글로 남습니다.</p>
+    <figure class="real "><a href="assets/shots/build-compare.webp"><img src="assets/shots/build-compare.webp" alt="왼쪽 프로토타입과 오른쪽 실제 화면을 비교한 결과. 안내 문구와 주문하기 버튼 크기가 다르다고 아래에 적혀 있고, 그 밑에 API 연결 상태가 보인다" width="1800" height="1520" loading="lazy"></a><figcaption>왼쪽이 프로토타입, 오른쪽이 구현한 화면입니다. 안내 문구와 버튼 높이, 두 곳이 다르다고 알려 줍니다.</figcaption></figure>
+  </section>
+  <section>
+    <h2 class="sm">API가 어디까지 붙었는지</h2>
+    <p class="lead">화면이 부르는 API와 레포가 실제로 연결한 API를 비교합니다.</p>
+    <table class="table"><tbody>
+      <tr><th scope="row"><span class="pill">연결 전</span></th><td>프로토타입은 부르지만 서비스 레포에는 아직 연결하는 코드가 없습니다.</td></tr>
+      <tr><th scope="row"><span class="pill ok">연결됨</span></th><td>레포가 지금 명세대로 연결했습니다.</td></tr>
+      <tr><th scope="row"><span class="pill need">재확인</span></th><td>연결한 뒤에 명세가 바뀌었습니다. 바뀐 곳을 보고 다시 맞춥니다.</td></tr>
+      <tr><th scope="row"><span class="pill need">명세 불일치</span></th><td>실제 응답이 명세와 다릅니다. 담당자에게 피드백이 가 있고, 닫으면 표시도 사라집니다.</td></tr>
+      <tr><th scope="row"><span class="pill need">명세에 없음</span></th><td>코드나 프로토타입은 부르는데 API 명세가 없습니다.</td></tr>
+    </tbody></table>
+  </section>
+  <section>
+    <article class="feat">
+      <div><h2 class="sm">디자인 값도 한곳에서 정합니다</h2><p>디자인 시스템을 고르면 제안이 되고, 프로젝트가 받아들인 값만 원장에 들어갑니다. 서비스 레포는 원장을 따라갑니다.</p></div>
+      <div class="shot"><ul class="rows"><li><span>주요 색<small>제안 #1F4FD8, 원장 #1F4FD8</small></span><span class="pill ok">받아들임</span></li><li><span>모서리<small>제안 12px, 원장 8px</small></span><span class="pill">아직</span></li><li><span>경고 색<small>원장 #C2410C</small></span><span class="pill">원장에만</span></li></ul></div>
+    </article>
+  </section>
+</main>
+<nav class="pager" aria-label="이전과 다음 페이지"><a class="prev" href="planning.html"><small>이전</small>기획</a><a class="next" href="collab.html"><small>다음</small>협업</a></nav>
+<footer>화면은 Product Hub에 예시 프로젝트를 넣어 찍었습니다. 모아마켓과 등장인물은 가상입니다. 설계 · 개발 하태현, <a href="https://github.com/HTHstudy">GitHub</a></footer>
+</div>
+</div>
+</body>
+</html>

@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI가 바꾼 개발 과정 | Product Hub</title>
+<meta name="description" content="기획자, BE, FE의 산출물을 하나의 명세로 잇고, 명세가 바뀌면 담당자의 Claude Code가 바뀐 만큼 코드에 반영하게 하는 협업 도구">
+<meta property="og:title" content="AI가 바꾼 개발 과정 | Product Hub">
+<meta property="og:description" content="기획자, BE, FE의 산출물을 하나의 명세로 잇고, 명세가 바뀌면 담당자의 Claude Code가 바뀐 만큼 코드에 반영하게 하는 협업 도구">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://hthstudy.github.io/product-hub/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/fonts/pretendard.css">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">본문으로</a>
+<div class="shell">
+<aside class="sidebar">
+<a class="brand" href="index.html">Product Hub</a>
+<nav aria-label="전체 메뉴"><p>제품</p><ul><li><a href="index.html">소개</a></li><li><a href="why.html" aria-current="page">AI가 바꾼 개발 과정</a></li><li><a href="roles.html">역할별로 달라진 일</a></li></ul><p>기능</p><ul><li><a href="planning.html">기획</a></li><li><a href="build.html">구현</a></li><li><a href="collab.html">협업</a></li><li><a href="claude.html">Claude Code로 일하기</a></li><li><a href="mcp.html">MCP 도구</a></li><li><a href="start.html">시작하기와 FAQ</a></li></ul><p>만든 이야기</p><ul><li><a href="origin.html">명세로 정하기까지</a></li><li><a href="template.html">웹 템플릿과 하네스</a></li><li><a href="architecture.html">구조와 싱크 계산</a></li><li><a href="decisions.html">설계 판단</a></li><li><a href="speed.html">14초를 1초로</a></li><li><a href="cases.html">쓰면서 드러난 문제</a></li><li><a href="quality.html">품질과 남은 일</a></li></ul></nav>
+<p class="by">설계 · 개발 하태현<br><a href="https://github.com/HTHstudy">GitHub</a></p>
+</aside>
+<details class="mobile-nav"><summary><b>Product Hub</b><span>제품: AI가 바꾼 개발 과정</span></summary><nav aria-label="전체 메뉴"><p>제품</p><ul><li><a href="index.html">소개</a></li><li><a href="why.html" aria-current="page">AI가 바꾼 개발 과정</a></li><li><a href="roles.html">역할별로 달라진 일</a></li></ul><p>기능</p><ul><li><a href="planning.html">기획</a></li><li><a href="build.html">구현</a></li><li><a href="collab.html">협업</a></li><li><a href="claude.html">Claude Code로 일하기</a></li><li><a href="mcp.html">MCP 도구</a></li><li><a href="start.html">시작하기와 FAQ</a></li></ul><p>만든 이야기</p><ul><li><a href="origin.html">명세로 정하기까지</a></li><li><a href="template.html">웹 템플릿과 하네스</a></li><li><a href="architecture.html">구조와 싱크 계산</a></li><li><a href="decisions.html">설계 판단</a></li><li><a href="speed.html">14초를 1초로</a></li><li><a href="cases.html">쓰면서 드러난 문제</a></li><li><a href="quality.html">품질과 남은 일</a></li></ul></nav></details>
+<div class="content">
+<main id="main" class="page page-why">
+  <section>
+    <h1>일하는 방식이 바뀌자, 막히는 곳도 옮겨 갔습니다</h1>
+    <article class="act">
+      <div class="act-h"><h3><span>AI 이전</span>한 단계씩, 순서대로 넘겼습니다</h3><p>기획자와 디자이너가 문서와 시안을 만들어 드라이브에 올리고, 링크를 메신저로 보냈습니다. 다음 사람은 그것을 받아 자기 일을 시작했습니다.</p></div>
+      <div class="lanes">
+        <ol><li><h4>기획</h4><ul><li>기획서</li></ul></li><li><h4>디자인</h4><ul><li>Figma 시안</li></ul></li><li><h4>BE 개발</h4><ul><li>API와 문서</li></ul></li><li><h4>FE 개발</h4><ul><li>제품 화면</li></ul></li></ol>
+        <p class="stuck"><b>막히는 곳</b><span>앞 단계가 끝나야 다음 단계가 시작됩니다. 대신 단계마다 넘기는 산출물은 많지 않았습니다.</span></p>
+      </div>
+    </article>
+    <article class="act">
+      <div class="act-h"><h3><span>AI 시대의 변화</span>모두가 만들고, 마지막에 몰립니다</h3><p>역할의 경계 없이 산출물이 쏟아집니다. 기획자가 Next.js로 화면까지 만들고, BE 개발자가 화면을 붙여 연동 테스트까지 마칩니다. 양식도, 놓인 곳도, 만든 목적도 저마다 다릅니다.</p></div>
+      <div class="lanes pile">
+        <ol><li><h4>기획</h4><ul><li>저마다의 양식으로 만든 기획서 (Claude 아티팩트)</li><li>Next.js 프로토타입</li></ul></li><li><h4>디자인</h4><ul><li>Figma 시안</li></ul></li><li><h4>BE 개발</h4><ul><li>API와 문서</li><li>연동 테스트용 화면</li></ul></li><li><div class="jammed"><h4>FE 개발</h4><ul><li>흩어진 산출물을 모아서</li><li>서로 맞춰 보고</li><li>제품 코드로 다시 조합</li></ul></div></li></ol>
+        <p class="stuck"><b>막히는 곳</b><span>만드는 속도가 아니라 합치는 일이 병목이 됩니다. 개발하는 중에 기획이 바뀌면 이 일을 다시 합니다.</span></p>
+      </div>
+    </article>
+    <article class="act">
+      <div class="act-h"><h3><span>Product Hub의 대응</span>주고받는 것을 명세로 정했습니다</h3><p>각자 AI로 빠르게 만드는 방식은 그대로 둡니다. 대신 다음 사람에게 넘기는 것은 같은 형식과 번호, 버전을 가진 명세로 모읍니다.</p></div>
+      <div class="lanes hub">
+        <ol><li><h4>기획</h4><ul><li>화면, 기능, 정책 명세</li><li>프로토타입 장면</li></ul></li><li><h4>디자인</h4><ul><li>디자인 값</li></ul></li><li><h4>BE 개발</h4><ul><li>API 명세</li></ul></li><li><div class="good"><h4>FE 개발</h4><ul><li>내 레포가 맡은 것만</li><li>지난번 뒤로 바뀐 것만</li></ul></div></li></ol><div class="hubbar">Product Hub<span>누가 무엇을 바꿨고, 어느 레포가 어디까지 반영했는지 기록합니다</span></div>
+        <p class="stuck"><b>달라진 점</b><span>FE는 모으고 맞추는 대신, 확정된 명세를 받아 바로 만듭니다. 기획이 바뀌어도 달라진 만큼만 반영합니다.</span></p>
+      </div>
+    </article>
+  </section>
+  <section>
+    <h2>세 시기를 나란히 보면</h2>
+    <div class="scroll" tabindex="0" role="region" aria-label="일하는 방식의 변화"><table class="table shift">
+      <thead><tr><th scope="col"></th><th scope="col">AI 이전</th><th scope="col">AI 시대</th><th scope="col">Product Hub</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">만드는 방식</th><td>역할마다 정해진 문서</td><td>역할의 경계 없이 여러 산출물</td><td>자유롭게 만들고, 명세로 넘김</td></tr>
+        <tr><th scope="row">전달하는 방법</th><td>드라이브 링크를 메신저로</td><td>아티팩트, 코드, 링크가 제각각</td><td>같은 형식, 번호, 버전</td></tr>
+        <tr><th scope="row">기획이 바뀌면</th><td>문서를 고쳐 다시 공유</td><td>모든 입력을 다시 맞춤</td><td>영향받는 레포에 바뀐 것만</td></tr>
+        <tr><th scope="row">막히는 곳</th><td>앞 단계를 기다리는 시간</td><td>마지막 FE의 조합</td><td>어디가 뒤처졌는지 보임</td></tr>
+      </tbody></table></div>
+  </section>
+</main>
+<nav class="pager" aria-label="이전과 다음 페이지"><a class="prev" href="index.html"><small>이전</small>소개</a><a class="next" href="roles.html"><small>다음</small>역할별로 달라진 일</a></nav>
+<footer>화면은 Product Hub에 예시 프로젝트를 넣어 찍었습니다. 모아마켓과 등장인물은 가상입니다. 설계 · 개발 하태현, <a href="https://github.com/HTHstudy">GitHub</a></footer>
+</div>
+</div>
+</body>
+</html>

@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>협업 | Product Hub</title>
+<meta name="description" content="기획자, BE, FE의 산출물을 하나의 명세로 잇고, 명세가 바뀌면 담당자의 Claude Code가 바뀐 만큼 코드에 반영하게 하는 협업 도구">
+<meta property="og:title" content="협업 | Product Hub">
+<meta property="og:description" content="기획자, BE, FE의 산출물을 하나의 명세로 잇고, 명세가 바뀌면 담당자의 Claude Code가 바뀐 만큼 코드에 반영하게 하는 협업 도구">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://hthstudy.github.io/product-hub/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/fonts/pretendard.css">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">본문으로</a>
+<div class="shell">
+<aside class="sidebar">
+<a class="brand" href="index.html">Product Hub</a>
+<nav aria-label="전체 메뉴"><p>제품</p><ul><li><a href="index.html">소개</a></li><li><a href="why.html">AI가 바꾼 개발 과정</a></li><li><a href="roles.html">역할별로 달라진 일</a></li></ul><p>기능</p><ul><li><a href="planning.html">기획</a></li><li><a href="build.html">구현</a></li><li><a href="collab.html" aria-current="page">협업</a></li><li><a href="claude.html">Claude Code로 일하기</a></li><li><a href="mcp.html">MCP 도구</a></li><li><a href="start.html">시작하기와 FAQ</a></li></ul><p>만든 이야기</p><ul><li><a href="origin.html">명세로 정하기까지</a></li><li><a href="template.html">웹 템플릿과 하네스</a></li><li><a href="architecture.html">구조와 싱크 계산</a></li><li><a href="decisions.html">설계 판단</a></li><li><a href="speed.html">14초를 1초로</a></li><li><a href="cases.html">쓰면서 드러난 문제</a></li><li><a href="quality.html">품질과 남은 일</a></li></ul></nav>
+<p class="by">설계 · 개발 하태현<br><a href="https://github.com/HTHstudy">GitHub</a></p>
+</aside>
+<details class="mobile-nav"><summary><b>Product Hub</b><span>기능: 협업</span></summary><nav aria-label="전체 메뉴"><p>제품</p><ul><li><a href="index.html">소개</a></li><li><a href="why.html">AI가 바꾼 개발 과정</a></li><li><a href="roles.html">역할별로 달라진 일</a></li></ul><p>기능</p><ul><li><a href="planning.html">기획</a></li><li><a href="build.html">구현</a></li><li><a href="collab.html" aria-current="page">협업</a></li><li><a href="claude.html">Claude Code로 일하기</a></li><li><a href="mcp.html">MCP 도구</a></li><li><a href="start.html">시작하기와 FAQ</a></li></ul><p>만든 이야기</p><ul><li><a href="origin.html">명세로 정하기까지</a></li><li><a href="template.html">웹 템플릿과 하네스</a></li><li><a href="architecture.html">구조와 싱크 계산</a></li><li><a href="decisions.html">설계 판단</a></li><li><a href="speed.html">14초를 1초로</a></li><li><a href="cases.html">쓰면서 드러난 문제</a></li><li><a href="quality.html">품질과 남은 일</a></li></ul></nav></details>
+<div class="content">
+<main id="main" class="page page-collab">
+  <section>
+    <h1>협업: 왜 바뀌었는지 끝까지 남습니다</h1>
+    <h2 class="sm gap">무엇이 바뀌었는지 줄 단위로</h2>
+    <p class="lead">명세 항목마다 리비전이 따로 쌓입니다. 개발자가 구현하다 발견한 문제를 제안하면 기획자가 달라지는 줄을 보고 확정합니다. 다른 사람이 넣은 줄을 지우는 변경이면 먼저 경고합니다.</p>
+    <figure class="real "><a href="assets/shots/change.webp"><img src="assets/shots/change.webp" alt="쿠폰 적용 명세의 변경 제안. 다른 사람이 넣은 줄 1개를 지운다는 경고 아래에 지우는 줄과 더하는 줄, 확정과 반려 버튼이 보인다" width="1800" height="688" loading="lazy"></a><figcaption>변경 검토. 한 주문에 여러 장 쓰던 쿠폰을 한 장으로 줄이자는 개발자의 제안입니다.</figcaption></figure>
+  </section>
+  <section>
+    <h2 class="sm">피드백이 명세 변경으로</h2>
+    <p class="lead">피드백에 관련 명세와 기한을 붙여 담당자 한 명에게 넘깁니다. 거기서 올린 변경 제안은 피드백과 계속 이어져, 나중에 봐도 왜 바뀌었는지 알 수 있습니다.</p>
+    <figure class="real "><a href="assets/shots/feedback.webp"><img src="assets/shots/feedback.webp" alt="QA가 기획자에게 보낸 피드백. 내용, 관련 명세 장바구니, 이 피드백으로 올린 제안, 댓글 흐름이 보인다" width="1800" height="1241" loading="lazy"></a><figcaption>QA가 보낸 피드백. 관련 명세와 답변이 한곳에 있고, 여기서 바로 명세 변경을 제안합니다.</figcaption></figure>
+  </section>
+</main>
+<nav class="pager" aria-label="이전과 다음 페이지"><a class="prev" href="build.html"><small>이전</small>구현</a><a class="next" href="claude.html"><small>다음</small>Claude Code로 일하기</a></nav>
+<footer>화면은 Product Hub에 예시 프로젝트를 넣어 찍었습니다. 모아마켓과 등장인물은 가상입니다. 설계 · 개발 하태현, <a href="https://github.com/HTHstudy">GitHub</a></footer>
+</div>
+</div>
+</body>
+</html>

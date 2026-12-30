@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>설계 판단 | Product Hub</title>
+<meta name="description" content="기획자, BE, FE의 산출물을 하나의 명세로 잇고, 명세가 바뀌면 담당자의 Claude Code가 바뀐 만큼 코드에 반영하게 하는 협업 도구">
+<meta property="og:title" content="설계 판단 | Product Hub">
+<meta property="og:description" content="기획자, BE, FE의 산출물을 하나의 명세로 잇고, 명세가 바뀌면 담당자의 Claude Code가 바뀐 만큼 코드에 반영하게 하는 협업 도구">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://hthstudy.github.io/product-hub/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/fonts/pretendard.css">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">본문으로</a>
+<div class="shell">
+<aside class="sidebar">
+<a class="brand" href="index.html">Product Hub</a>
+<nav aria-label="전체 메뉴"><p>제품</p><ul><li><a href="index.html">소개</a></li><li><a href="why.html">AI가 바꾼 개발 과정</a></li><li><a href="roles.html">역할별로 달라진 일</a></li></ul><p>기능</p><ul><li><a href="planning.html">기획</a></li><li><a href="build.html">구현</a></li><li><a href="collab.html">협업</a></li><li><a href="claude.html">Claude Code로 일하기</a></li><li><a href="mcp.html">MCP 도구</a></li><li><a href="start.html">시작하기와 FAQ</a></li></ul><p>만든 이야기</p><ul><li><a href="origin.html">명세로 정하기까지</a></li><li><a href="template.html">웹 템플릿과 하네스</a></li><li><a href="architecture.html">구조와 싱크 계산</a></li><li><a href="decisions.html" aria-current="page">설계 판단</a></li><li><a href="speed.html">14초를 1초로</a></li><li><a href="cases.html">쓰면서 드러난 문제</a></li><li><a href="quality.html">품질과 남은 일</a></li></ul></nav>
+<p class="by">설계 · 개발 하태현<br><a href="https://github.com/HTHstudy">GitHub</a></p>
+</aside>
+<details class="mobile-nav"><summary><b>Product Hub</b><span>만든 이야기: 설계 판단</span></summary><nav aria-label="전체 메뉴"><p>제품</p><ul><li><a href="index.html">소개</a></li><li><a href="why.html">AI가 바꾼 개발 과정</a></li><li><a href="roles.html">역할별로 달라진 일</a></li></ul><p>기능</p><ul><li><a href="planning.html">기획</a></li><li><a href="build.html">구현</a></li><li><a href="collab.html">협업</a></li><li><a href="claude.html">Claude Code로 일하기</a></li><li><a href="mcp.html">MCP 도구</a></li><li><a href="start.html">시작하기와 FAQ</a></li></ul><p>만든 이야기</p><ul><li><a href="origin.html">명세로 정하기까지</a></li><li><a href="template.html">웹 템플릿과 하네스</a></li><li><a href="architecture.html">구조와 싱크 계산</a></li><li><a href="decisions.html" aria-current="page">설계 판단</a></li><li><a href="speed.html">14초를 1초로</a></li><li><a href="cases.html">쓰면서 드러난 문제</a></li><li><a href="quality.html">품질과 남은 일</a></li></ul></nav></details>
+<div class="content">
+<main id="main" class="page page-decisions">
+  <section id="decisions">
+    <h1>설계하며 내린 판단</h1>
+    <div class="feats">
+      <article class="dec"><h3>AI를 서버에서 돌리지 않는다</h3><dl>
+        <dt>문제</dt><dd>서버의 AI 계정 하나로 모두의 요청을 처리하면 사용량도 책임도 사람별로 나눌 수 없습니다. 누구의 권한으로 코드를 고쳤는지도 흐려집니다.</dd>
+        <dt>선택</dt><dd>각자가 이미 쓰는 Claude Code에 Product Hub를 MCP로 연결했습니다. 서버는 명세를 읽고 제안하는 도구만 제공하고, 코드는 각자의 컴퓨터에서 각자의 권한으로 고칩니다.</dd>
+        <dt>대가</dt><dd>싱크는 사람이 시작해야 합니다. 그래서 확정 후 3일을 반영 기한으로 두고, 미룰 때는 이유를 남기는 기준을 함께 만들었습니다.</dd></dl></article>
+      <article class="dec"><h3>명세 원본은 한 곳에만 두고, 레포에는 버전만 남긴다</h3><dl>
+        <dt>검토한 안</dt><dd>명세까지 Git 레포에 두면 Claude가 파일로 다루기는 쉽지만, 웹에서 고치고 승인하는 흐름이 커밋과 태그에 묶입니다. 레포마다 명세를 나눠 두면 사본 가운데 무엇이 맞는지 가릴 수 없습니다.</dd>
+        <dt>선택</dt><dd>명세 원본은 데이터베이스 하나에 두고, 서비스 레포에는 구현한 버전만 적습니다. 서버는 기본 브랜치에 머지된 이 파일을 읽어 상태를 계산합니다.
+<pre class="code">{ "items": { "POL-04": 5, "FN-07": 3, "API-12": 2 } }</pre></dd>
+        <dt>얻은 것</dt><dd>명세가 바뀌면 그 항목을 쓰는 레포에만 “싱크 필요”가 뜹니다. 상관없는 알림이 쌓여 모두가 무시하게 되는 일을 피할 수 있습니다.</dd></dl></article>
+      <article class="dec"><h3>명세 확정과 코드 머지를 서로 묶지 않는다</h3><dl>
+        <dt>문제</dt><dd>명세 하나를 여러 레포가 구현합니다. 모든 레포가 준비될 때까지 확정을 미루면 가장 느린 레포에 전체가 묶입니다.</dd>
+        <dt>선택</dt><dd>명세가 먼저 가고 코드가 각자의 속도로 따라옵니다. 방향이 바뀌면 리비전을 지우지 않고 되돌리는 새 리비전을 쌓습니다.</dd>
+        <dt>대가</dt><dd>명세와 코드가 잠시 다른 상태를 허용합니다. 대신 어느 레포가 며칠째 뒤처졌는지 숨기지 않고 보여 줍니다.</dd></dl></article>
+      <article class="dec"><h3>GitHub 권한은 읽기부터 시작한다</h3><dl>
+        <dt>문제</dt><dd>레포에 기본 파일을 넣으려면 쓰기 권한을 받는 편이 쉽습니다. 하지만 그 권한은 조직의 모든 레포에 걸립니다.</dd>
+        <dt>선택</dt><dd>파일 내용은 읽기 권한만 받았습니다. 기획 레포는 템플릿을 복제해 만들고, 그 밖의 파일은 사용자의 Claude Code가 본인 계정으로 커밋합니다.</dd>
+        <dt>얻은 것</dt><dd>서버가 코드를 바꿀 수 없습니다. 커밋 기록에도 실제로 작업한 사람이 남습니다.</dd></dl></article>
+      <article class="dec"><h3>미리보기 주소마다 볼 수 있는 범위를 묶는다</h3><dl>
+        <dt>문제</dt><dd>프로토타입은 사용자가 만든 JavaScript가 그대로 실행되는 페이지입니다. 쿠키로 권한을 주면 한 프로토타입의 코드가 다른 프로젝트의 파일까지 읽을 수 있습니다.</dd>
+        <dt>선택</dt><dd>미리보기를 별도 도메인에 두고, 주소에 서명된 토큰을 넣었습니다. 토큰은 정해진 커밋과 폴더만 열고 하루 단위로 만료됩니다.</dd>
+        <dt>함께 푼 것</dt><dd>토큰이 매번 달라지면 브라우저 캐시가 듣지 않습니다. 같은 범위와 같은 날에는 같은 토큰이 나오게 해 보안과 속도를 함께 챙겼습니다.</dd></dl></article>
+      <article class="dec"><h3>토큰 발급 대신 브라우저 로그인으로 연결한다</h3><dl>
+        <dt>문제</dt><dd>처음 연결하려면 토큰을 발급하고, 명령을 복사해 터미널에서 실행하고, Claude Code를 다시 열어야 했습니다. 개발자가 아닌 구성원에게는 단계마다 벽이었습니다.</dd>
+        <dt>확인</dt><dd>버릴 용도의 작은 서버를 만들어 터미널과 데스크톱 앱에서 로그인 흐름을 직접 시험했습니다. 어디까지 자동으로 되고 어디서 사람이 눌러야 하는지 확인한 뒤 설계했습니다.</dd>
+        <dt>선택</dt><dd>OAuth로 바꿔 사람이 할 일을 브라우저 승인 한 번으로 줄였습니다. 설정에는 주소만 남고 비밀값은 적지 않습니다.</dd>
+        <dt>함께 막은 것</dt><dd>로그인을 이어 주는 토큰은 쓸 때마다 새것으로 바뀝니다. 이미 쓴 토큰이 다시 들어오면 누군가 가져간 것으로 보고 그 연결을 끊습니다. 레포의 스크립트에는 10분만 쓸 수 있는 토큰을 따로 줍니다.</dd></dl></article>
+    </div>
+  </section>
+</main>
+<nav class="pager" aria-label="이전과 다음 페이지"><a class="prev" href="architecture.html"><small>이전</small>구조와 싱크 계산</a><a class="next" href="speed.html"><small>다음</small>14초를 1초로</a></nav>
+<footer>화면은 Product Hub에 예시 프로젝트를 넣어 찍었습니다. 모아마켓과 등장인물은 가상입니다. 설계 · 개발 하태현, <a href="https://github.com/HTHstudy">GitHub</a></footer>
+</div>
+</div>
+</body>
+</html>

@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>웹 템플릿과 하네스 | Product Hub</title>
+<meta name="description" content="기획자, BE, FE의 산출물을 하나의 명세로 잇고, 명세가 바뀌면 담당자의 Claude Code가 바뀐 만큼 코드에 반영하게 하는 협업 도구">
+<meta property="og:title" content="웹 템플릿과 하네스 | Product Hub">
+<meta property="og:description" content="기획자, BE, FE의 산출물을 하나의 명세로 잇고, 명세가 바뀌면 담당자의 Claude Code가 바뀐 만큼 코드에 반영하게 하는 협업 도구">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://hthstudy.github.io/product-hub/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/fonts/pretendard.css">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">본문으로</a>
+<div class="shell">
+<aside class="sidebar">
+<a class="brand" href="index.html">Product Hub</a>
+<nav aria-label="전체 메뉴"><p>제품</p><ul><li><a href="index.html">소개</a></li><li><a href="why.html">AI가 바꾼 개발 과정</a></li><li><a href="roles.html">역할별로 달라진 일</a></li></ul><p>기능</p><ul><li><a href="planning.html">기획</a></li><li><a href="build.html">구현</a></li><li><a href="collab.html">협업</a></li><li><a href="claude.html">Claude Code로 일하기</a></li><li><a href="mcp.html">MCP 도구</a></li><li><a href="start.html">시작하기와 FAQ</a></li></ul><p>만든 이야기</p><ul><li><a href="origin.html">명세로 정하기까지</a></li><li><a href="template.html" aria-current="page">웹 템플릿과 하네스</a></li><li><a href="architecture.html">구조와 싱크 계산</a></li><li><a href="decisions.html">설계 판단</a></li><li><a href="speed.html">14초를 1초로</a></li><li><a href="cases.html">쓰면서 드러난 문제</a></li><li><a href="quality.html">품질과 남은 일</a></li></ul></nav>
+<p class="by">설계 · 개발 하태현<br><a href="https://github.com/HTHstudy">GitHub</a></p>
+</aside>
+<details class="mobile-nav"><summary><b>Product Hub</b><span>만든 이야기: 웹 템플릿과 하네스</span></summary><nav aria-label="전체 메뉴"><p>제품</p><ul><li><a href="index.html">소개</a></li><li><a href="why.html">AI가 바꾼 개발 과정</a></li><li><a href="roles.html">역할별로 달라진 일</a></li></ul><p>기능</p><ul><li><a href="planning.html">기획</a></li><li><a href="build.html">구현</a></li><li><a href="collab.html">협업</a></li><li><a href="claude.html">Claude Code로 일하기</a></li><li><a href="mcp.html">MCP 도구</a></li><li><a href="start.html">시작하기와 FAQ</a></li></ul><p>만든 이야기</p><ul><li><a href="origin.html">명세로 정하기까지</a></li><li><a href="template.html" aria-current="page">웹 템플릿과 하네스</a></li><li><a href="architecture.html">구조와 싱크 계산</a></li><li><a href="decisions.html">설계 판단</a></li><li><a href="speed.html">14초를 1초로</a></li><li><a href="cases.html">쓰면서 드러난 문제</a></li><li><a href="quality.html">품질과 남은 일</a></li></ul></nav></details>
+<div class="content">
+<main id="main" class="page page-template">
+  <section>
+    <h1>기획자와 FE가 같은 템플릿에서 만듭니다</h1>
+    <p class="lead">기획자가 AI로 만든 화면이 제품으로 이어지지 않은 이유는 출발한 곳이 달랐기 때문입니다. 그래서 두 사람이 같은 웹 템플릿에서 시작하게 했습니다.</p>
+    <p class="lead">기획자는 원하는 화면을 Claude Code에 말로 설명하고, 자기 컴퓨터에 띄워 보면서 고칩니다. 만들어지는 것은 시안이 아니라 제품과 같은 구조의 코드입니다. FE는 그 위에 실제 API와 공용 로직을 붙입니다.</p>
+    <div class="made">
+<pre aria-label="쿠폰 화면 코드의 일부">export function CouponsPage() {
+  const { data } = useQuery({
+    queryKey: ['coupons'],
+    queryFn: MAIN_API.getCouponList,
+  });
+
+  return (
+    &lt;main className="mx-auto max-w-md gap-5 p-5 …"&gt;
+      &lt;h1 className="text-display-md"&gt;내 쿠폰&lt;/h1&gt;
+      &lt;ul className="flex flex-col gap-3"&gt;
+        {data?.items.map((coupon) =&gt; (
+          &lt;CouponCard key={coupon.id} coupon={coupon} /&gt;
+        ))}
+      &lt;/ul&gt;
+    &lt;/main&gt;
+  );
+}</pre>
+      <img src="assets/shots/template.webp" alt="템플릿으로 만든 내 쿠폰 화면. 쿠폰 세 장의 할인 금액과 조건이 카드로 보인다" width="880" height="1120" loading="lazy">
+    </div>
+    <p class="under">이 소개를 위해 템플릿으로 만든 예시 화면입니다. 아직 서버가 없어 가짜 응답으로 띄웠지만, 실제 API가 생겨도 화면 코드는 그대로 씁니다.</p>
+  </section>
+  <section>
+    <h2>같은 레포, 다른 범위</h2>
+    <p class="lead">Claude Code는 기획 모드로 시작합니다. FE 개발자가 자기 설정에서 개발 모드를 켜면 고칠 수 있는 범위가 넓어집니다.</p>
+    <div class="scroll" tabindex="0" role="region" aria-label="기획 모드와 개발 모드"><table class="table">
+      <thead><tr><th scope="col"></th><th scope="col">기획 모드</th><th scope="col">개발 모드</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">화면</th><td>배치와 문구, 스타일을 만들고 고칩니다</td><td>공용 로직과 데이터 연동을 더합니다</td></tr>
+        <tr><th scope="row">API</th><td>필요한 주소와 응답 모양을 제안하고 가짜 응답으로 확인합니다</td><td>서버 주소와 인증을 설정해 실제 API에 연결합니다</td></tr>
+        <tr><th scope="row">디자인 값</th><td colspan="2">프로젝트에서 정한 색, 간격, 글자만 씁니다</td></tr>
+        <tr><th scope="row">검사</th><td colspan="2">같은 규칙을 똑같이 통과해야 합니다</td></tr>
+      </tbody></table></div>
+  </section>
+  <section>
+    <h2>AI가 벗어나지 못하게 하는 하네스</h2>
+    <p class="lead">하네스는 AI가 정해진 범위 안에서 일하도록 안내하고, 막고, 검사하는 장치입니다. 규칙을 글로만 적어 두면 AI가 놓칠 수 있어 세 겹으로 나눴습니다.</p>
+    <ol class="calls">
+      <li><div><h3>시작할 때 알려 줍니다</h3><p>세션을 열면 지금 모드와 할 수 있는 일을 AI와 사람에게 함께 알립니다. 화면을 만드는 순서와 디자인 규칙도 레포에 들어 있습니다.</p></div>
+<pre>Product Hub 기획 모드
+
+API 는 endpoint + mock 으로 제안하며
+화면을 만든다.</pre></li>
+      <li><div><h3>넘으면 안 되는 곳은 막습니다</h3><p>기획 모드에서 실제 API 연결 파일을 고치려 하면 저장하기 전에 멈춥니다. 막기만 하지 않고 대신 무엇을 하면 되는지도 알려 줍니다.</p></div>
+<pre><del>기획 모드에서는 API 실제 연결 파일을 고치지 않는다.
+FE개발자 영역이다.</del>
+
+API 인터페이스는 endpoints/ 와 mocks/ 에 제안한다.
+모드를 스스로 바꾸지 마라.</pre></li>
+      <li><div><h3>만든 것은 바로 검사합니다</h3><p>파일을 고칠 때마다 디자인 값을 확인합니다. AI가 작업을 마칠 때와 코드를 올릴 때는 폴더 구조, 타입, API 목록까지 모두 확인합니다.</p></div>
+<pre>src/pages/coupons.tsx:21
+<del>border-[#3b82f6]</del> 원장에 없는 값이다.
+<del>p-[13px]</del> 원장에 없는 값이다.
+
+값을 지어내지 말고 사용자에게 묻는다.</pre></li>
+    </ol>
+    <p class="under">예시 화면에서 일부러 규칙을 어겨 받은 실제 응답입니다. 읽기 쉽게 줄였습니다.</p>
+  </section>
+  <section class="prose">
+    <h2 class="sm">검사를 통과하는 것이 목적이 되지 않게</h2>
+    <p>디자인 값에 흰색이 없던 프로젝트에서 AI가 <code>#FEFEFE</code>를 쓴 적이 있습니다. 검사는 피했지만 정해진 디자인을 따른 것은 아니었습니다.</p>
+    <p>문제는 AI만이 아니었습니다. 템플릿이 프로젝트와 맞지 않는 디자인을 기본으로 잠가 두고 있었습니다. 지금은 중립적인 값으로 시작하고, 디자인은 프로젝트가 정합니다. 값이 없으면 비슷하게 지어내지 말고 사람에게 묻게 했습니다.</p>
+  </section>
+  <section class="prose">
+    <h2 class="sm">여러 제품을 엮는 프로토타입도 같은 규칙으로</h2>
+    <p>앱과 서버, 어드민을 오가는 흐름은 제품 레포 하나에서 보여 주기 어렵습니다. 이런 프로토타입은 기획 레포에서 따로 만듭니다.</p>
+    <p>기획 레포도 Next.js와 TypeScript, Tailwind를 쓰고 디자인 값의 이름과 검사 규칙이 웹 템플릿과 같습니다. 그래서 프로토타입의 스타일을 제품에서 같은 이름으로 다시 쓸 수 있습니다.</p>
+  </section>
+</main>
+<nav class="pager" aria-label="이전과 다음 페이지"><a class="prev" href="origin.html"><small>이전</small>명세로 정하기까지</a><a class="next" href="architecture.html"><small>다음</small>구조와 싱크 계산</a></nav>
+<footer>화면은 Product Hub에 예시 프로젝트를 넣어 찍었습니다. 모아마켓과 등장인물은 가상입니다. 설계 · 개발 하태현, <a href="https://github.com/HTHstudy">GitHub</a></footer>
+</div>
+</div>
+</body>
+</html>

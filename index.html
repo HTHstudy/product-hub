@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Product Hub: 기획이 바뀌면, 코드가 따라옵니다</title>
+<meta name="description" content="기획자, BE, FE의 산출물을 하나의 명세로 잇고, 명세가 바뀌면 담당자의 Claude Code가 바뀐 만큼 코드에 반영하게 하는 협업 도구">
+<meta property="og:title" content="Product Hub: 기획이 바뀌면, 코드가 따라옵니다">
+<meta property="og:description" content="기획자, BE, FE의 산출물을 하나의 명세로 잇고, 명세가 바뀌면 담당자의 Claude Code가 바뀐 만큼 코드에 반영하게 하는 협업 도구">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://hthstudy.github.io/product-hub/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/fonts/pretendard.css">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">본문으로</a>
+<div class="shell">
+<aside class="sidebar">
+<a class="brand" href="index.html">Product Hub</a>
+<nav aria-label="전체 메뉴"><p>제품</p><ul><li><a href="index.html" aria-current="page">소개</a></li><li><a href="why.html">AI가 바꾼 개발 과정</a></li><li><a href="roles.html">역할별로 달라진 일</a></li></ul><p>기능</p><ul><li><a href="planning.html">기획</a></li><li><a href="build.html">구현</a></li><li><a href="collab.html">협업</a></li><li><a href="claude.html">Claude Code로 일하기</a></li><li><a href="mcp.html">MCP 도구</a></li><li><a href="start.html">시작하기와 FAQ</a></li></ul><p>만든 이야기</p><ul><li><a href="origin.html">명세로 정하기까지</a></li><li><a href="template.html">웹 템플릿과 하네스</a></li><li><a href="architecture.html">구조와 싱크 계산</a></li><li><a href="decisions.html">설계 판단</a></li><li><a href="speed.html">14초를 1초로</a></li><li><a href="cases.html">쓰면서 드러난 문제</a></li><li><a href="quality.html">품질과 남은 일</a></li></ul></nav>
+<p class="by">설계 · 개발 하태현<br><a href="https://github.com/HTHstudy">GitHub</a></p>
+</aside>
+<details class="mobile-nav"><summary><b>Product Hub</b><span>제품: 소개</span></summary><nav aria-label="전체 메뉴"><p>제품</p><ul><li><a href="index.html" aria-current="page">소개</a></li><li><a href="why.html">AI가 바꾼 개발 과정</a></li><li><a href="roles.html">역할별로 달라진 일</a></li></ul><p>기능</p><ul><li><a href="planning.html">기획</a></li><li><a href="build.html">구현</a></li><li><a href="collab.html">협업</a></li><li><a href="claude.html">Claude Code로 일하기</a></li><li><a href="mcp.html">MCP 도구</a></li><li><a href="start.html">시작하기와 FAQ</a></li></ul><p>만든 이야기</p><ul><li><a href="origin.html">명세로 정하기까지</a></li><li><a href="template.html">웹 템플릿과 하네스</a></li><li><a href="architecture.html">구조와 싱크 계산</a></li><li><a href="decisions.html">설계 판단</a></li><li><a href="speed.html">14초를 1초로</a></li><li><a href="cases.html">쓰면서 드러난 문제</a></li><li><a href="quality.html">품질과 남은 일</a></li></ul></nav></details>
+<div class="content">
+<main id="main" class="page page-index">
+  <div class="hero">
+    <h1>기획이 바뀌면,<br>코드가 따라옵니다</h1>
+    <div class="row">
+      <p>기획자, BE, FE가 AI로 만들어 내는 산출물을 하나의 명세로 잇는 협업 도구입니다. 명세가 바뀌면 영향받는 레포를 찾아 알려 주고, 담당자의 Claude Code가 바뀐 만큼 코드에 반영합니다.</p>
+    </div>
+  </div>
+
+  <figure class="real film">
+    <video src="assets/shots/flow.mp4" poster="assets/shots/flow.webp" width="1600" height="1088" controls muted playsinline preload="metadata" aria-label="명세 변경이 확정된 뒤 고객 앱에 싱크 필요가 뜨고, Claude Code가 반영해 최신이 되는 과정"></video>
+    <figcaption>기획자가 확정한 변경이 고객 앱 코드에 반영되기까지, 실제 화면을 이어 만든 30초 영상입니다. Claude Code 장면은 실제로 받은 응답을 옮겨 그렸습니다.</figcaption>
+  </figure>
+
+  <section>
+    <h2>기획에서 배포까지, 한 흐름으로</h2>
+    <p class="lead">단계마다 쓰는 화면은 달라도 같은 명세 번호로 이어집니다. 요구사항 하나가 어떤 화면과 기능이 되었고 어느 레포까지 반영됐는지 따라갈 수 있습니다.</p>
+    <ol class="flow">
+      <li><strong>기획</strong><p>요구사항, 화면, 기능, 정책을 쓰고 프로토타입과 스토리보드를 연결합니다.</p></li>
+      <li><strong>구현</strong><p>레포마다 반영할 명세와 화면, API 연결 상태를 확인합니다.</p></li>
+      <li><strong>QA</strong><p>테스트 케이스를 명세와 연결하고, 발견한 문제를 피드백으로 넘깁니다.</p></li>
+      <li><strong>배포</strong><p>개발과 운영 환경에 어떤 버전이 나갔는지 기록합니다.</p></li>
+    </ol>
+  </section>
+  <section>
+    <h2>기획자가 만든 화면을 FE가 이어서 개발합니다</h2>
+    <p class="lead">기획자와 FE가 같은 웹 템플릿을 씁니다. 기획자는 원하는 화면을 코드로 만들어 직접 띄워 보고, FE는 거기에 실제 API를 연결합니다. AI가 정해진 구조와 디자인을 벗어나면 템플릿이 막습니다. <a href="template.html">웹 템플릿과 하네스</a></p>
+  </section>
+  <section>
+    <h2>만든 사람</h2>
+    <p class="lead">하태현이 설계하고 개발했습니다. AI가 쏟아 내는 산출물 사이에서 겪은 병목이 출발점이었습니다.</p>
+    <dl class="facts">
+      <div><dt>기간</dt><dd>2026년 11월부터 진행 중</dd></div>
+      <div><dt>맡은 일</dt><dd>시스템 설계, 프론트엔드, 백엔드</dd></div>
+      <div><dt>기술</dt><dd>TypeScript, Next.js, NestJS, MySQL, MCP</dd></div>
+      <div><dt>규모</dt><dd>MCP 도구 44개, 자동 테스트 2,500여 개</dd></div>
+    </dl>
+  </section>
+</main>
+<nav class="pager" aria-label="이전과 다음 페이지"><span></span><a class="next" href="why.html"><small>다음</small>AI가 바꾼 개발 과정</a></nav>
+<footer>화면은 Product Hub에 예시 프로젝트를 넣어 찍었습니다. 모아마켓과 등장인물은 가상입니다. 설계 · 개발 하태현, <a href="https://github.com/HTHstudy">GitHub</a></footer>
+</div>
+</div>
+<script src="assets/film.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Claude Code로 일하기 | Product Hub</title>
+<meta name="description" content="기획자, BE, FE의 산출물을 하나의 명세로 잇고, 명세가 바뀌면 담당자의 Claude Code가 바뀐 만큼 코드에 반영하게 하는 협업 도구">
+<meta property="og:title" content="Claude Code로 일하기 | Product Hub">
+<meta property="og:description" content="기획자, BE, FE의 산출물을 하나의 명세로 잇고, 명세가 바뀌면 담당자의 Claude Code가 바뀐 만큼 코드에 반영하게 하는 협업 도구">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://hthstudy.github.io/product-hub/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/fonts/pretendard.css">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">본문으로</a>
+<div class="shell">
+<aside class="sidebar">
+<a class="brand" href="index.html">Product Hub</a>
+<nav aria-label="전체 메뉴"><p>제품</p><ul><li><a href="index.html">소개</a></li><li><a href="why.html">AI가 바꾼 개발 과정</a></li><li><a href="roles.html">역할별로 달라진 일</a></li></ul><p>기능</p><ul><li><a href="planning.html">기획</a></li><li><a href="build.html">구현</a></li><li><a href="collab.html">협업</a></li><li><a href="claude.html" aria-current="page">Claude Code로 일하기</a></li><li><a href="mcp.html">MCP 도구</a></li><li><a href="start.html">시작하기와 FAQ</a></li></ul><p>만든 이야기</p><ul><li><a href="origin.html">명세로 정하기까지</a></li><li><a href="template.html">웹 템플릿과 하네스</a></li><li><a href="architecture.html">구조와 싱크 계산</a></li><li><a href="decisions.html">설계 판단</a></li><li><a href="speed.html">14초를 1초로</a></li><li><a href="cases.html">쓰면서 드러난 문제</a></li><li><a href="quality.html">품질과 남은 일</a></li></ul></nav>
+<p class="by">설계 · 개발 하태현<br><a href="https://github.com/HTHstudy">GitHub</a></p>
+</aside>
+<details class="mobile-nav"><summary><b>Product Hub</b><span>기능: Claude Code로 일하기</span></summary><nav aria-label="전체 메뉴"><p>제품</p><ul><li><a href="index.html">소개</a></li><li><a href="why.html">AI가 바꾼 개발 과정</a></li><li><a href="roles.html">역할별로 달라진 일</a></li></ul><p>기능</p><ul><li><a href="planning.html">기획</a></li><li><a href="build.html">구현</a></li><li><a href="collab.html">협업</a></li><li><a href="claude.html" aria-current="page">Claude Code로 일하기</a></li><li><a href="mcp.html">MCP 도구</a></li><li><a href="start.html">시작하기와 FAQ</a></li></ul><p>만든 이야기</p><ul><li><a href="origin.html">명세로 정하기까지</a></li><li><a href="template.html">웹 템플릿과 하네스</a></li><li><a href="architecture.html">구조와 싱크 계산</a></li><li><a href="decisions.html">설계 판단</a></li><li><a href="speed.html">14초를 1초로</a></li><li><a href="cases.html">쓰면서 드러난 문제</a></li><li><a href="quality.html">품질과 남은 일</a></li></ul></nav></details>
+<div class="content">
+<main id="main" class="page page-claude">
+  <section>
+    <h1>평소 쓰는 Claude Code에서, 말로</h1>
+    <p class="lead">명세를 복사해 붙이지 않아도 Claude가 필요한 것을 Product Hub에서 읽고, 결과를 다시 올립니다. 명령어나 도구 이름을 외울 필요는 없습니다.</p>
+    <table class="table say"><thead><tr><th scope="col">이렇게 말하면</th><th scope="col">Claude가 하는 일</th></tr></thead><tbody>
+      <tr><th scope="row">“무료 배송 기준을 5만원으로 바꿔줘”</th><td>지금 명세를 읽고 변경 제안을 올립니다. 역할에 따라 바로 확정되거나 승인을 기다립니다.</td></tr>
+      <tr><th scope="row">“Product Hub 싱크해줘”</th><td>이 레포가 아직 반영하지 않은 변경만 받아 코드를 고치고 PR을 엽니다.</td></tr>
+      <tr><th scope="row">“장바구니 화면이 프로토타입과 같은지 봐줘”</th><td>두 화면을 견줘 다른 곳을 찾고, 결과를 Product Hub에 남깁니다.</td></tr>
+      <tr><th scope="row">“쿠폰 API 응답이 명세랑 달라”</th><td>어떤 점이 다른지 정리해 담당자에게 피드백으로 보냅니다.</td></tr>
+      <tr><th scope="row">“기획에서 빠진 것 점검해줘”</th><td>명세, 스토리보드, 프로토타입을 읽고 정할 것 목록을 만듭니다.</td></tr>
+    </tbody></table>
+  </section>
+  <section>
+    <div class="split">
+      <div><h2 class="sm">브라우저에서 한 번 승인하면 연결됩니다</h2><p>토큰을 발급받아 옮겨 적지 않습니다. Claude Code에 Product Hub 주소를 등록하고 로그인하면 브라우저에 승인 화면이 열립니다.</p><p>Claude는 승인한 사람의 역할로만 일합니다. 연결한 프로그램은 웹에서 확인하고 언제든 끊을 수 있습니다.</p></div>
+      <figure class="real "><a href="assets/shots/approve.webp"><img src="assets/shots/approve.webp" alt="Claude Code를 Product Hub에 연결할지 묻는 승인 화면. 로그인한 사람, 프로그램 이름, 연결과 취소 버튼이 보인다" width="1020" height="680" loading="lazy"></a><figcaption>연결 승인 화면</figcaption></figure>
+    </div>
+  </section>
+  <section>
+    <h2 class="sm">대화 뒤에서 일어나는 일</h2>
+    <p class="lead">Claude가 어떤 도구를 불러 무엇을 받고, 어떤 경우에 멈춰서 사람에게 묻는지는 <a href="mcp.html">MCP 도구</a>에서 실제 응답과 함께 설명합니다.</p>
+  </section>
+</main>
+<nav class="pager" aria-label="이전과 다음 페이지"><a class="prev" href="collab.html"><small>이전</small>협업</a><a class="next" href="mcp.html"><small>다음</small>MCP 도구</a></nav>
+<footer>화면은 Product Hub에 예시 프로젝트를 넣어 찍었습니다. 모아마켓과 등장인물은 가상입니다. 설계 · 개발 하태현, <a href="https://github.com/HTHstudy">GitHub</a></footer>
+</div>
+</div>
+</body>
+</html>

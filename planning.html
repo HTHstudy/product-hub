@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>기획 | Product Hub</title>
+<meta name="description" content="기획자, BE, FE의 산출물을 하나의 명세로 잇고, 명세가 바뀌면 담당자의 Claude Code가 바뀐 만큼 코드에 반영하게 하는 협업 도구">
+<meta property="og:title" content="기획 | Product Hub">
+<meta property="og:description" content="기획자, BE, FE의 산출물을 하나의 명세로 잇고, 명세가 바뀌면 담당자의 Claude Code가 바뀐 만큼 코드에 반영하게 하는 협업 도구">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://hthstudy.github.io/product-hub/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/fonts/pretendard.css">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">본문으로</a>
+<div class="shell">
+<aside class="sidebar">
+<a class="brand" href="index.html">Product Hub</a>
+<nav aria-label="전체 메뉴"><p>제품</p><ul><li><a href="index.html">소개</a></li><li><a href="why.html">AI가 바꾼 개발 과정</a></li><li><a href="roles.html">역할별로 달라진 일</a></li></ul><p>기능</p><ul><li><a href="planning.html" aria-current="page">기획</a></li><li><a href="build.html">구현</a></li><li><a href="collab.html">협업</a></li><li><a href="claude.html">Claude Code로 일하기</a></li><li><a href="mcp.html">MCP 도구</a></li><li><a href="start.html">시작하기와 FAQ</a></li></ul><p>만든 이야기</p><ul><li><a href="origin.html">명세로 정하기까지</a></li><li><a href="template.html">웹 템플릿과 하네스</a></li><li><a href="architecture.html">구조와 싱크 계산</a></li><li><a href="decisions.html">설계 판단</a></li><li><a href="speed.html">14초를 1초로</a></li><li><a href="cases.html">쓰면서 드러난 문제</a></li><li><a href="quality.html">품질과 남은 일</a></li></ul></nav>
+<p class="by">설계 · 개발 하태현<br><a href="https://github.com/HTHstudy">GitHub</a></p>
+</aside>
+<details class="mobile-nav"><summary><b>Product Hub</b><span>기능: 기획</span></summary><nav aria-label="전체 메뉴"><p>제품</p><ul><li><a href="index.html">소개</a></li><li><a href="why.html">AI가 바꾼 개발 과정</a></li><li><a href="roles.html">역할별로 달라진 일</a></li></ul><p>기능</p><ul><li><a href="planning.html" aria-current="page">기획</a></li><li><a href="build.html">구현</a></li><li><a href="collab.html">협업</a></li><li><a href="claude.html">Claude Code로 일하기</a></li><li><a href="mcp.html">MCP 도구</a></li><li><a href="start.html">시작하기와 FAQ</a></li></ul><p>만든 이야기</p><ul><li><a href="origin.html">명세로 정하기까지</a></li><li><a href="template.html">웹 템플릿과 하네스</a></li><li><a href="architecture.html">구조와 싱크 계산</a></li><li><a href="decisions.html">설계 판단</a></li><li><a href="speed.html">14초를 1초로</a></li><li><a href="cases.html">쓰면서 드러난 문제</a></li><li><a href="quality.html">품질과 남은 일</a></li></ul></nav></details>
+<div class="content">
+<main id="main" class="page page-planning">
+  <section>
+    <h1>기획: 정하지 않은 것을 먼저 찾습니다</h1>
+    <p class="lead">프로토타입을 눌러 보면서 그 화면이 부르는 API까지 함께 봅니다. 개발자가 나중에 되물을 질문을 확정하기 전에 꺼내 놓습니다.</p>
+<figure class="real "><a href="assets/shots/plan-api.webp"><img src="assets/shots/plan-api.webp" alt="장바구니 프로토타입 옆에 이 장면이 부르는 API 세 개가 보인다. 두 개에는 명세에 없음 표시가 있다" width="1800" height="1205" loading="lazy"></a><figcaption>프로토타입의 개발 보기. 장바구니가 부르는 API 가운데 두 개는 아직 명세가 없다고 알려 줍니다.</figcaption></figure>
+  </section>
+  <section>
+    <div class="split">
+      <div><h2 class="sm">Claude가 기획의 빈 곳을 찾습니다</h2><p>빈 화면의 문구, 예외, 경계값처럼 빠지기 쉬운 것을 점검해 질문으로 올립니다. 왜 정해야 하는지, 누구에게 물어볼지, 고를 수 있는 답은 무엇인지 함께 적습니다.</p><p>답을 적으면 정한 사람과 이력이 남고, 그 답대로 명세와 프로토타입을 고칠 수 있습니다.</p></div>
+      <figure class="real "><a href="assets/shots/plan-gap.webp"><img src="assets/shots/plan-gap.webp" alt="정할 것 카드. 상품 준비 중에 취소를 누르면 어떻게 되는지 묻고, 물어볼 곳과 이유, 두 가지 답과 추천이 보인다" width="996" height="936" loading="lazy"></a><figcaption>정할 것. 선택지와 추천을 보고 바로 고릅니다.</figcaption></figure>
+    </div>
+  </section>
+  <section>
+    <h2 class="sm">요구사항마다 빠진 것이 보입니다</h2>
+    <p class="lead">요구사항에 연결된 화면, 기능, 정책을 모아 보고 기획자나 PM이 검증합니다. 검증한 뒤에 연결된 명세가 달라지면 무엇이 바뀌었는지 보여 주고 다시 확인하게 합니다.</p>
+    <figure class="real "><a href="assets/shots/plan-req.webp"><img src="assets/shots/plan-req.webp" alt="요구사항 현황. R-01은 검증 완료, R-02는 쿠폰 적용 명세가 바뀌어 검증 뒤 바뀜, R-03은 연결된 화면이 없다고 보인다" width="1800" height="1152" loading="lazy"></a><figcaption>요구사항 현황. R-02는 쿠폰 명세가 바뀌어 다시 검증할 차례이고, R-03은 연결된 화면이 없습니다.</figcaption></figure>
+  </section>
+  <section>
+    <h2 class="sm">스토리보드는 프로토타입에서 가져옵니다</h2>
+    <p class="lead">화면을 따로 캡처해 붙이지 않습니다. 프로토타입을 장면마다 찍어 스토리보드에 넣고, 화면 번호와 정책을 명세에 연결합니다.</p>
+    <figure class="real "><a href="assets/shots/plan-story.webp"><img src="assets/shots/plan-story.webp" alt="스토리보드의 장바구니 절. 담은 상품이 있을 때와 비었을 때 화면이 번호와 함께 나란히 보인다" width="1800" height="1502" loading="lazy"></a><figcaption>스토리보드의 장바구니. 상품이 있을 때와 비었을 때를 나란히 봅니다.</figcaption></figure>
+  </section>
+</main>
+<nav class="pager" aria-label="이전과 다음 페이지"><a class="prev" href="roles.html"><small>이전</small>역할별로 달라진 일</a><a class="next" href="build.html"><small>다음</small>구현</a></nav>
+<footer>화면은 Product Hub에 예시 프로젝트를 넣어 찍었습니다. 모아마켓과 등장인물은 가상입니다. 설계 · 개발 하태현, <a href="https://github.com/HTHstudy">GitHub</a></footer>
+</div>
+</div>
+</body>
+</html>

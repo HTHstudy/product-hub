@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>명세로 정하기까지 | Product Hub</title>
+<meta name="description" content="기획자, BE, FE의 산출물을 하나의 명세로 잇고, 명세가 바뀌면 담당자의 Claude Code가 바뀐 만큼 코드에 반영하게 하는 협업 도구">
+<meta property="og:title" content="명세로 정하기까지 | Product Hub">
+<meta property="og:description" content="기획자, BE, FE의 산출물을 하나의 명세로 잇고, 명세가 바뀌면 담당자의 Claude Code가 바뀐 만큼 코드에 반영하게 하는 협업 도구">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://hthstudy.github.io/product-hub/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/fonts/pretendard.css">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">본문으로</a>
+<div class="shell">
+<aside class="sidebar">
+<a class="brand" href="index.html">Product Hub</a>
+<nav aria-label="전체 메뉴"><p>제품</p><ul><li><a href="index.html">소개</a></li><li><a href="why.html">AI가 바꾼 개발 과정</a></li><li><a href="roles.html">역할별로 달라진 일</a></li></ul><p>기능</p><ul><li><a href="planning.html">기획</a></li><li><a href="build.html">구현</a></li><li><a href="collab.html">협업</a></li><li><a href="claude.html">Claude Code로 일하기</a></li><li><a href="mcp.html">MCP 도구</a></li><li><a href="start.html">시작하기와 FAQ</a></li></ul><p>만든 이야기</p><ul><li><a href="origin.html" aria-current="page">명세로 정하기까지</a></li><li><a href="template.html">웹 템플릿과 하네스</a></li><li><a href="architecture.html">구조와 싱크 계산</a></li><li><a href="decisions.html">설계 판단</a></li><li><a href="speed.html">14초를 1초로</a></li><li><a href="cases.html">쓰면서 드러난 문제</a></li><li><a href="quality.html">품질과 남은 일</a></li></ul></nav>
+<p class="by">설계 · 개발 하태현<br><a href="https://github.com/HTHstudy">GitHub</a></p>
+</aside>
+<details class="mobile-nav"><summary><b>Product Hub</b><span>만든 이야기: 명세로 정하기까지</span></summary><nav aria-label="전체 메뉴"><p>제품</p><ul><li><a href="index.html">소개</a></li><li><a href="why.html">AI가 바꾼 개발 과정</a></li><li><a href="roles.html">역할별로 달라진 일</a></li></ul><p>기능</p><ul><li><a href="planning.html">기획</a></li><li><a href="build.html">구현</a></li><li><a href="collab.html">협업</a></li><li><a href="claude.html">Claude Code로 일하기</a></li><li><a href="mcp.html">MCP 도구</a></li><li><a href="start.html">시작하기와 FAQ</a></li></ul><p>만든 이야기</p><ul><li><a href="origin.html" aria-current="page">명세로 정하기까지</a></li><li><a href="template.html">웹 템플릿과 하네스</a></li><li><a href="architecture.html">구조와 싱크 계산</a></li><li><a href="decisions.html">설계 판단</a></li><li><a href="speed.html">14초를 1초로</a></li><li><a href="cases.html">쓰면서 드러난 문제</a></li><li><a href="quality.html">품질과 남은 일</a></li></ul></nav></details>
+<div class="content">
+<main id="main" class="page page-origin">
+  <section>
+    <div class="prose">
+      <h1>주고받는 것을 명세로 정하자</h1>
+      <p>기획자가 Next.js로 만들어 준 화면은 그대로 유지보수할 수 없었습니다. 잘못 만든 것이 아니라 <strong>목적이 달랐습니다.</strong> 프로토타입은 여러 제품을 엮어서라도 생각을 보여 주면 되고, 제품 코드는 오래 고쳐 쓸 수 있어야 합니다. 이 간격을 줄인 방법은 <a href="template.html">웹 템플릿과 하네스</a>에 따로 적었습니다.</p>
+      <p>그런 산출물을 Figma, 기획서, API 문서와 함께 조합하는 일은 마지막 단계인 FE 개발에 남았습니다. 앞이 빨라질수록 입력은 늘었고, 개발하는 중에 기획이 바뀌면 병목은 더 커져서 돌아왔습니다.</p>
+      <p>산출물을 줄이거나 AI를 덜 쓰게 할 문제는 아니었습니다. 각자 빠르게 만들되, 다음 사람에게 넘어가는 것만큼은 같은 모양이어야 했습니다. 그래서 단계마다 무엇을 받고 무엇을 내놓는지부터 정했습니다.</p>
+    </div>
+    <div class="scroll" tabindex="0" role="region" aria-label="단계별 입력과 출력"><table class="table">
+      <thead><tr><th scope="col">단계</th><th scope="col">받는 것</th><th scope="col">내놓는 것</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">기획</th><td>요구사항, 피드백</td><td>화면, 기능, 정책 명세와 프로토타입 장면</td></tr>
+        <tr><th scope="row">BE 개발</th><td>정책, 맡은 API 명세</td><td>API, 반영한 명세 버전</td></tr>
+        <tr><th scope="row">FE 개발</th><td>맡은 화면과 연결된 기능, 정책, API, 디자인 값</td><td>제품 화면, API 연결 상태, 반영한 명세 버전</td></tr>
+        <tr><th scope="row">QA</th><td>확정된 명세</td><td>테스트 케이스, 명세에 연결된 피드백</td></tr>
+      </tbody></table></div>
+  </section>
+  <section>
+    <div class="two" style="margin-top:0">
+      <div><h2 class="sm">같은 명세로 만들었는데, 다른 화면이 나왔습니다</h2>
+        <p>개발 초기에 작은 상점을 만들어 보며 전체 흐름을 시험했습니다. 기획자 쪽 Claude는 휴대폰 폭에 파란 버튼과 카드 목록을, 개발자 쪽 Claude는 데스크톱 폭에 검은 버튼과 표를 만들었습니다.</p>
+        <p>둘 다 명세를 어기지 않았습니다. 명세에는 무엇을 만들지만 있었고, 어떻게 보이는지는 각자의 Claude가 상상으로 채웠습니다. 개발자 쪽 Claude에게는 프로토타입을 볼 방법도 없었습니다.</p>
+        <p>글을 전달하는 것만으로는 부족했습니다. 그래서 명세뿐 아니라 프로토타입의 장면과 디자인 값까지 Claude가 같은 곳에서 읽게 했습니다.</p></div>
+      <div class="twin">
+        <figure><div class="v m"><b>장바구니</b><div class="c">면 티셔츠<br>19,000원</div><div class="c">캔버스 가방<br>13,000원</div><div class="btnx">주문하기</div></div><figcaption>기획자의 Claude</figcaption></figure>
+        <figure><div class="v d"><b>장바구니</b><div class="r"><span>상품</span><span>금액</span></div><div class="r"><span>면 티셔츠</span><span>19,000원</span></div><div class="r"><span>캔버스 가방</span><span>13,000원</span></div><div class="btnx">주문하기</div></div><figcaption>개발자의 Claude</figcaption></figure>
+      </div>
+    </div>
+  </section>
+  <section class="prose">
+    <h2 class="sm">이미 풀린 문제에서 답을 빌렸습니다</h2>
+      <p>코드에서는 비슷한 문제를 패키지 관리로 풀고 있습니다. 무엇에 의존하는지 적고, 지금 쓰는 버전을 lock 파일에 남기면 뒤처진 것을 계산할 수 있습니다.</p>
+      <p>Product Hub는 이 방식을 명세에 적용했습니다. 정책 하나, 화면 하나가 버전을 가진 패키지가 되고, 레포는 자기가 구현한 버전을 기록합니다. “반영했나요?”라고 묻는 대신 두 숫자를 비교하면 됩니다.</p>
+  </section>
+</main>
+<nav class="pager" aria-label="이전과 다음 페이지"><a class="prev" href="start.html"><small>이전</small>시작하기와 FAQ</a><a class="next" href="template.html"><small>다음</small>웹 템플릿과 하네스</a></nav>
+<footer>화면은 Product Hub에 예시 프로젝트를 넣어 찍었습니다. 모아마켓과 등장인물은 가상입니다. 설계 · 개발 하태현, <a href="https://github.com/HTHstudy">GitHub</a></footer>
+</div>
+</div>
+</body>
+</html>

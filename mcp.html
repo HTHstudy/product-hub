@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MCP 도구 | Product Hub</title>
+<meta name="description" content="기획자, BE, FE의 산출물을 하나의 명세로 잇고, 명세가 바뀌면 담당자의 Claude Code가 바뀐 만큼 코드에 반영하게 하는 협업 도구">
+<meta property="og:title" content="MCP 도구 | Product Hub">
+<meta property="og:description" content="기획자, BE, FE의 산출물을 하나의 명세로 잇고, 명세가 바뀌면 담당자의 Claude Code가 바뀐 만큼 코드에 반영하게 하는 협업 도구">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://hthstudy.github.io/product-hub/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/fonts/pretendard.css">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">본문으로</a>
+<div class="shell">
+<aside class="sidebar">
+<a class="brand" href="index.html">Product Hub</a>
+<nav aria-label="전체 메뉴"><p>제품</p><ul><li><a href="index.html">소개</a></li><li><a href="why.html">AI가 바꾼 개발 과정</a></li><li><a href="roles.html">역할별로 달라진 일</a></li></ul><p>기능</p><ul><li><a href="planning.html">기획</a></li><li><a href="build.html">구현</a></li><li><a href="collab.html">협업</a></li><li><a href="claude.html">Claude Code로 일하기</a></li><li><a href="mcp.html" aria-current="page">MCP 도구</a></li><li><a href="start.html">시작하기와 FAQ</a></li></ul><p>만든 이야기</p><ul><li><a href="origin.html">명세로 정하기까지</a></li><li><a href="template.html">웹 템플릿과 하네스</a></li><li><a href="architecture.html">구조와 싱크 계산</a></li><li><a href="decisions.html">설계 판단</a></li><li><a href="speed.html">14초를 1초로</a></li><li><a href="cases.html">쓰면서 드러난 문제</a></li><li><a href="quality.html">품질과 남은 일</a></li></ul></nav>
+<p class="by">설계 · 개발 하태현<br><a href="https://github.com/HTHstudy">GitHub</a></p>
+</aside>
+<details class="mobile-nav"><summary><b>Product Hub</b><span>기능: MCP 도구</span></summary><nav aria-label="전체 메뉴"><p>제품</p><ul><li><a href="index.html">소개</a></li><li><a href="why.html">AI가 바꾼 개발 과정</a></li><li><a href="roles.html">역할별로 달라진 일</a></li></ul><p>기능</p><ul><li><a href="planning.html">기획</a></li><li><a href="build.html">구현</a></li><li><a href="collab.html">협업</a></li><li><a href="claude.html">Claude Code로 일하기</a></li><li><a href="mcp.html" aria-current="page">MCP 도구</a></li><li><a href="start.html">시작하기와 FAQ</a></li></ul><p>만든 이야기</p><ul><li><a href="origin.html">명세로 정하기까지</a></li><li><a href="template.html">웹 템플릿과 하네스</a></li><li><a href="architecture.html">구조와 싱크 계산</a></li><li><a href="decisions.html">설계 판단</a></li><li><a href="speed.html">14초를 1초로</a></li><li><a href="cases.html">쓰면서 드러난 문제</a></li><li><a href="quality.html">품질과 남은 일</a></li></ul></nav></details>
+<div class="content">
+<main id="main" class="page page-mcp">
+  <section>
+    <h1>MCP: Claude가 Product Hub를 쓰는 방법</h1>
+    <p class="lead">MCP는 AI가 바깥 시스템의 기능을 정해진 방식으로 부르게 하는 규약입니다. Product Hub는 명세를 읽고, 변경을 제안하고, 반영을 기록하는 일을 도구 44개로 나눠 제공합니다. 사람은 말로 부탁하고, 어떤 도구를 쓸지는 Claude가 고릅니다.</p>
+    <h2 class="sm gap">“싱크해줘” 한마디에 오가는 것</h2>
+    <p class="lead">쿠폰을 한 장만 쓰도록 명세가 바뀐 뒤, 고객 앱 레포에서 받은 실제 응답을 읽기 쉽게 줄였습니다.</p>
+    <ol class="calls">
+      <li><div><h3><code>get_pending</code></h3><p>무엇이 바뀌었는지 묻습니다. 명세 전체가 아니라 이 레포가 반영하지 않은 줄과, 바꾼 이유만 옵니다.</p></div>
+<pre>싱크 필요 1
+
+## FN-02 r1 → r2
+- r2 · 여러 장을 겹치면 결제 금액이 0원보다 작아지는 경우가 있습니다
+
+ - 쿠폰은 주문서에서 고른다
+<del>-- 한 주문에 여러 장을 쓸 수 있다</del>
+<ins>+- 한 주문에 한 장만 쓸 수 있다</ins>
+<ins>+- 할인 금액이 가장 큰 쿠폰을 먼저 보여 준다</ins>
+ - 할인 금액은 결제 금액에 바로 반영한다</pre></li>
+      <li><div><h3><code>get_scene</code></h3><p>화면도 만들어야 하면 프로토타입의 장면을 받습니다. 그림과 함께 요소의 문구, 크기, 디자인 값이 글로 와서 Claude가 상상으로 채우지 않습니다.</p></div>
+<pre># 쿠폰 고르기 (shop/coupon)
+이어진 명세: R-02, S-02
+
+- 제목 "쿠폰 고르기" 342×28 · var(--text-heading-md)
+- 상자 342×110 · r var(--radius-lg) · bd 1 var(--brand)
+  - 글 "3,000원 할인" 308×28 · fg var(--ink)
+  - 글 "겨울맞이 쿠폰" 308×24 · fg var(--ink)
+- 버튼 "3,000원 할인받기" 342×56 · bg var(--brand)</pre></li>
+      <li><div><h3><code>mark_synced</code></h3><p>코드를 고친 뒤 부릅니다. 서버는 “반영 중”으로만 바꾸고, PR이 기본 브랜치에 머지된 것을 확인해야 “최신”으로 바꿉니다.</p></div>
+<pre>반영 중으로 표시했습니다: FN-02 r2
+
+아래 내용으로 producthub.lock 을 바꿔 새 브랜치에
+커밋하고 PR 을 여세요
+
+  "FN-01": 1,
+<ins>  "FN-02": 2,</ins>
+  "POL-01": 1,</pre></li>
+    </ol>
+  </section>
+  <section>
+    <h2 id="tools">무엇을 할 수 있나</h2>
+    <p class="lead">자주 쓰는 도구를 하는 일에 따라 나눴습니다.</p>
+    <div class="scroll" tabindex="0" role="region" aria-label="MCP 도구 목록"><table class="table tools">
+      <thead><tr><th scope="col">묶음</th><th scope="col">도구</th><th scope="col">하는 일</th></tr></thead>
+      <tbody>
+        <tr><th scope="rowgroup" rowspan="4">명세<small>무엇을 만들지 읽고, 바꿀 것을 제안합니다</small></th><td><code>list_projects</code>, <code>list_spec</code>, <code>search_spec</code></td><td>내 프로젝트와 명세를 찾습니다</td></tr>
+        <tr><td><code>get_spec</code>, <code>get_links</code></td><td>명세 본문과 연결된 다른 명세를 읽습니다</td></tr>
+        <tr><td><code>propose_change</code></td><td>새 명세나 변경을 올립니다. 역할에 따라 확정되거나 승인을 기다립니다</td></tr>
+        <tr><td><code>link_specs</code>, <code>unlink_specs</code></td><td>요구사항에서 화면, 기능, 정책으로 이어지는 연결을 고칩니다</td></tr>
+        <tr><th scope="rowgroup" rowspan="4">싱크<small>코드가 따라가야 할 것을 알려 줍니다</small></th><td><code>get_context</code></td><td>이 레포가 맡은 명세, 화면, API와 각각의 상태를 봅니다</td></tr>
+        <tr><td><code>get_pending</code></td><td>아직 반영하지 않은 변경만 줄 단위로 받습니다</td></tr>
+        <tr><td><code>mark_synced</code></td><td>반영 중으로 표시하고, PR에 넣을 lock 파일 내용을 받습니다</td></tr>
+        <tr><td><code>init_component</code></td><td>새 레포에 넣을 연결 파일을 받습니다</td></tr>
+        <tr><th scope="rowgroup" rowspan="4">화면과 디자인<small>프로토타입을 보고 같은 화면을 만듭니다</small></th><td><code>get_scene</code></td><td>장면 그림과 요소별 크기, 문구, 디자인 값을 받습니다</td></tr>
+        <tr><td><code>compare_scene</code></td><td>구현한 화면과 비교해 다른 곳을 찾습니다</td></tr>
+        <tr><td><code>get_tokens</code>, <code>get_design_system</code></td><td>앱이 쓸 색, 간격, 글자 값을 읽습니다</td></tr>
+        <tr><td><code>assign_screens</code>, <code>set_apps</code></td><td>어느 레포가 어느 화면과 앱을 맡을지 정합니다</td></tr>
+        <tr><th scope="rowgroup" rowspan="2">API<small>명세와 실제 연결을 맞춥니다</small></th><td><code>set_apis</code></td><td>서버가 맡을 API 명세를 정합니다</td></tr>
+        <tr><td><code>report_api_mismatch</code></td><td>실제 응답이 명세와 다를 때 담당자에게 알립니다</td></tr>
+        <tr><th scope="rowgroup" rowspan="5">기획<small>빈 곳을 찾고 산출물을 연결합니다</small></th><td><code>start_plan_check</code>, <code>report_plan_gaps</code></td><td>점검 기준을 받아 정하지 않은 것을 찾아 올립니다</td></tr>
+        <tr><td><code>add_plan_gap</code>, <code>answer_plan_gap</code></td><td>질문을 더하고, 정한 답과 사람을 남깁니다</td></tr>
+        <tr><td><code>get_requirements</code></td><td>요구사항마다 끊긴 연결과 검증 상태를 봅니다</td></tr>
+        <tr><td><code>get_plan</code>, <code>approve_plan</code>, <code>review_artifacts</code></td><td>기획 묶음을 확정하기 전에 바뀐 것을 검토합니다</td></tr>
+        <tr><td><code>attach_artifact</code>, <code>get_artifact</code></td><td>스토리보드의 절을 명세에 붙이고 읽습니다</td></tr>
+        <tr><th scope="rowgroup" rowspan="2">피드백<small>정하거나 고쳐야 할 일을 사람에게 넘깁니다</small></th><td><code>list_feedback</code>, <code>get_feedback</code></td><td>내가 받은 일을 확인합니다</td></tr>
+        <tr><td><code>create_feedback</code>, <code>comment_feedback</code>, <code>close_feedback</code></td><td>보내고, 답하고, 끝난 일을 닫습니다</td></tr>
+      </tbody></table></div>
+  </section>
+  <section>
+    <h2>AI가 혼자 정하지 않게</h2>
+    <p class="lead">AI는 부탁받은 일을 끝내려고 빈 곳을 스스로 채웁니다. 편리하지만 명세에서는 위험합니다. 그래서 멈춰야 할 곳은 안내 문구에만 맡기지 않고 서버가 막습니다. 아래 응답도 실제로 받은 것을 줄였습니다.</p>
+    <div class="guards">
+      <article><h3>권한은 연결한 사람만큼</h3><p>Claude가 제안을 올려도 확정 규칙은 그대로입니다. 기획자의 변경은 PM 승인을 거치고(프로젝트 설정으로 생략할 수 있습니다), 개발자의 기능 변경은 기획자가 확정합니다. API 명세는 개발자가, 테스트 케이스는 QA가 바로 확정합니다.</p></article>
+      <article><h3>읽은 버전을 함께 내야 합니다</h3><p>변경을 올릴 때 몇 번째 리비전을 보고 고쳤는지 적습니다. 그사이 다른 변경이 확정됐다면 덮어쓰지 않고 다시 읽게 합니다.</p></article>
+      <article><h3>남의 줄을 지우면 멈춥니다</h3><p>다른 사람이 넣어 확정된 줄이 사라지면 아무것도 저장하지 않습니다. 사람이 괜찮다고 답한 뒤에만 다시 올릴 수 있습니다.</p>
+<pre>올리지 않았습니다. 다른 사람이 넣어 확정된 줄을 지웁니다.
+
+POL-01, 지우는 줄 2개
+r1 · 윤서연 · 2026-12-30 확정
+<del>- 상품 금액이 30,000원 이상이면 무료로 배송한다</del>
+<del>- 제주와 도서 산간은 추가 배송비를 받는다</del></pre></article>
+      <article><h3>받는 사람을 짐작하지 않습니다</h3><p>누구에게 보낼지 모르면 피드백을 만들지 않습니다. 후보를 돌려주고 사용자에게 묻게 합니다.</p>
+<pre>받는 사람을 정해야 한다. 피드백을 만들지 않았다.
+
+기획 단계 담당
+- 윤서연, 기획자
+- 한지우, PM</pre></article>
+    </div>
+  </section>
+</main>
+<nav class="pager" aria-label="이전과 다음 페이지"><a class="prev" href="claude.html"><small>이전</small>Claude Code로 일하기</a><a class="next" href="start.html"><small>다음</small>시작하기와 FAQ</a></nav>
+<footer>화면은 Product Hub에 예시 프로젝트를 넣어 찍었습니다. 모아마켓과 등장인물은 가상입니다. 설계 · 개발 하태현, <a href="https://github.com/HTHstudy">GitHub</a></footer>
+</div>
+</div>
+</body>
+</html>

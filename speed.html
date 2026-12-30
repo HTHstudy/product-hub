@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>14초를 1초로 | Product Hub</title>
+<meta name="description" content="기획자, BE, FE의 산출물을 하나의 명세로 잇고, 명세가 바뀌면 담당자의 Claude Code가 바뀐 만큼 코드에 반영하게 하는 협업 도구">
+<meta property="og:title" content="14초를 1초로 | Product Hub">
+<meta property="og:description" content="기획자, BE, FE의 산출물을 하나의 명세로 잇고, 명세가 바뀌면 담당자의 Claude Code가 바뀐 만큼 코드에 반영하게 하는 협업 도구">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://hthstudy.github.io/product-hub/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/fonts/pretendard.css">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">본문으로</a>
+<div class="shell">
+<aside class="sidebar">
+<a class="brand" href="index.html">Product Hub</a>
+<nav aria-label="전체 메뉴"><p>제품</p><ul><li><a href="index.html">소개</a></li><li><a href="why.html">AI가 바꾼 개발 과정</a></li><li><a href="roles.html">역할별로 달라진 일</a></li></ul><p>기능</p><ul><li><a href="planning.html">기획</a></li><li><a href="build.html">구현</a></li><li><a href="collab.html">협업</a></li><li><a href="claude.html">Claude Code로 일하기</a></li><li><a href="mcp.html">MCP 도구</a></li><li><a href="start.html">시작하기와 FAQ</a></li></ul><p>만든 이야기</p><ul><li><a href="origin.html">명세로 정하기까지</a></li><li><a href="template.html">웹 템플릿과 하네스</a></li><li><a href="architecture.html">구조와 싱크 계산</a></li><li><a href="decisions.html">설계 판단</a></li><li><a href="speed.html" aria-current="page">14초를 1초로</a></li><li><a href="cases.html">쓰면서 드러난 문제</a></li><li><a href="quality.html">품질과 남은 일</a></li></ul></nav>
+<p class="by">설계 · 개발 하태현<br><a href="https://github.com/HTHstudy">GitHub</a></p>
+</aside>
+<details class="mobile-nav"><summary><b>Product Hub</b><span>만든 이야기: 14초를 1초로</span></summary><nav aria-label="전체 메뉴"><p>제품</p><ul><li><a href="index.html">소개</a></li><li><a href="why.html">AI가 바꾼 개발 과정</a></li><li><a href="roles.html">역할별로 달라진 일</a></li></ul><p>기능</p><ul><li><a href="planning.html">기획</a></li><li><a href="build.html">구현</a></li><li><a href="collab.html">협업</a></li><li><a href="claude.html">Claude Code로 일하기</a></li><li><a href="mcp.html">MCP 도구</a></li><li><a href="start.html">시작하기와 FAQ</a></li></ul><p>만든 이야기</p><ul><li><a href="origin.html">명세로 정하기까지</a></li><li><a href="template.html">웹 템플릿과 하네스</a></li><li><a href="architecture.html">구조와 싱크 계산</a></li><li><a href="decisions.html">설계 판단</a></li><li><a href="speed.html" aria-current="page">14초를 1초로</a></li><li><a href="cases.html">쓰면서 드러난 문제</a></li><li><a href="quality.html">품질과 남은 일</a></li></ul></nav></details>
+<div class="content">
+<main id="main" class="page page-speed">
+  <section id="speed">
+    <h1>느린 화면을 고친 과정</h1>
+    <p class="lead">명세 상세를 열고 화면이 모두 채워지기까지 걸린 시간입니다.</p>
+    <p class="big"><s>14초</s><i aria-label="에서">→</i><b>1초</b></p>
+    <div class="num">
+      <div><h3>원인부터 측정</h3><p>응답 시간의 97% 이상이 GitHub을 기다리는 시간이었습니다. 호출 하나는 0.4초였지만 11~13번을 차례로 기다리고 있었습니다.</p></div>
+      <div><h3>중복을 없애고 동시에</h3><p>한 요청 안에서 같은 것을 두 번 묻지 않게 하고, 화면별로 차례로 돌던 읽기를 동시에 보냈습니다.</p></div>
+      <div><h3>바뀌는 것만 다시 확인</h3><p>커밋에 묶인 파일은 영원히 같으니 계속 캐시합니다. 브랜치가 가리키는 커밋만 뒤에서 주기적으로 확인합니다.</p></div>
+    </div>
+    <div class="scroll" tabindex="0" role="region" aria-label="단계별 응답 시간"><table class="table">
+      <thead><tr><th scope="col">API 응답 시간</th><th scope="col">처음</th><th scope="col">중복 제거 · 병렬</th><th scope="col">캐시 구조 변경</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">기획 버전 목록</th><td>5.2초</td><td>1.7~2.5초</td><td class="now">0.07~0.08초</td></tr>
+        <tr><th scope="row">산출물 현황</th><td>4.5초</td><td>1.2초</td><td class="now">0.06~0.08초</td></tr>
+        <tr><th scope="row">프로토타입</th><td>5.5초</td><td>2.2초</td><td class="now">0.02초</td></tr>
+      </tbody></table></div>
+    <p class="lead">운영 환경에서 측정했고, 캐시가 채워진 평소 상태의 값입니다. 새로 배포한 뒤에도 첫 사용자가 기다리지 않도록, 캐시를 미리 채운 다음 요청을 받게 했습니다.</p>
+  </section>
+</main>
+<nav class="pager" aria-label="이전과 다음 페이지"><a class="prev" href="decisions.html"><small>이전</small>설계 판단</a><a class="next" href="cases.html"><small>다음</small>쓰면서 드러난 문제</a></nav>
+<footer>화면은 Product Hub에 예시 프로젝트를 넣어 찍었습니다. 모아마켓과 등장인물은 가상입니다. 설계 · 개발 하태현, <a href="https://github.com/HTHstudy">GitHub</a></footer>
+</div>
+</div>
+</body>
+</html>

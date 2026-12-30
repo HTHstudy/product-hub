@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>품질과 남은 일 | Product Hub</title>
+<meta name="description" content="기획자, BE, FE의 산출물을 하나의 명세로 잇고, 명세가 바뀌면 담당자의 Claude Code가 바뀐 만큼 코드에 반영하게 하는 협업 도구">
+<meta property="og:title" content="품질과 남은 일 | Product Hub">
+<meta property="og:description" content="기획자, BE, FE의 산출물을 하나의 명세로 잇고, 명세가 바뀌면 담당자의 Claude Code가 바뀐 만큼 코드에 반영하게 하는 협업 도구">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://hthstudy.github.io/product-hub/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/fonts/pretendard.css">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">본문으로</a>
+<div class="shell">
+<aside class="sidebar">
+<a class="brand" href="index.html">Product Hub</a>
+<nav aria-label="전체 메뉴"><p>제품</p><ul><li><a href="index.html">소개</a></li><li><a href="why.html">AI가 바꾼 개발 과정</a></li><li><a href="roles.html">역할별로 달라진 일</a></li></ul><p>기능</p><ul><li><a href="planning.html">기획</a></li><li><a href="build.html">구현</a></li><li><a href="collab.html">협업</a></li><li><a href="claude.html">Claude Code로 일하기</a></li><li><a href="mcp.html">MCP 도구</a></li><li><a href="start.html">시작하기와 FAQ</a></li></ul><p>만든 이야기</p><ul><li><a href="origin.html">명세로 정하기까지</a></li><li><a href="template.html">웹 템플릿과 하네스</a></li><li><a href="architecture.html">구조와 싱크 계산</a></li><li><a href="decisions.html">설계 판단</a></li><li><a href="speed.html">14초를 1초로</a></li><li><a href="cases.html">쓰면서 드러난 문제</a></li><li><a href="quality.html" aria-current="page">품질과 남은 일</a></li></ul></nav>
+<p class="by">설계 · 개발 하태현<br><a href="https://github.com/HTHstudy">GitHub</a></p>
+</aside>
+<details class="mobile-nav"><summary><b>Product Hub</b><span>만든 이야기: 품질과 남은 일</span></summary><nav aria-label="전체 메뉴"><p>제품</p><ul><li><a href="index.html">소개</a></li><li><a href="why.html">AI가 바꾼 개발 과정</a></li><li><a href="roles.html">역할별로 달라진 일</a></li></ul><p>기능</p><ul><li><a href="planning.html">기획</a></li><li><a href="build.html">구현</a></li><li><a href="collab.html">협업</a></li><li><a href="claude.html">Claude Code로 일하기</a></li><li><a href="mcp.html">MCP 도구</a></li><li><a href="start.html">시작하기와 FAQ</a></li></ul><p>만든 이야기</p><ul><li><a href="origin.html">명세로 정하기까지</a></li><li><a href="template.html">웹 템플릿과 하네스</a></li><li><a href="architecture.html">구조와 싱크 계산</a></li><li><a href="decisions.html">설계 판단</a></li><li><a href="speed.html">14초를 1초로</a></li><li><a href="cases.html">쓰면서 드러난 문제</a></li><li><a href="quality.html" aria-current="page">품질과 남은 일</a></li></ul></nav></details>
+<div class="content">
+<main id="main" class="page page-quality">
+  <section id="quality">
+    <h1>계속 고쳐도 무너지지 않게</h1>
+    <div class="num">
+      <div><h3>전체 흐름을 테스트로</h3><p>명세를 쓰고 확정하고 싱크하는 한 바퀴를 REST와 MCP 양쪽으로 검증합니다. GitHub 자리에는 가짜 구현을 넣어 머지된 뒤의 상태까지 재현합니다.</p></div>
+      <div><h3>내려주는 파일도 실제로 실행</h3><p>새 프로젝트에 넣어 주는 시작 앱은 임시 폴더에 펼쳐 설치, 테스트, 빌드하고 개발 서버까지 띄워 봅니다.</p></div>
+      <div><h3>규칙은 도구가 검사</h3><p>폴더 구조, import 방향, 디자인 토큰 사용을 자동으로 검사합니다. PR마다 타입, 테스트, 빌드가 함께 돌아갑니다.</p></div>
+    </div>
+  </section>
+  <section id="next">
+    <h2>아직 남은 일</h2>
+    <table class="table"><tbody>
+      <tr><th scope="row">QA</th><td>테스트 케이스는 관리하지만 플랫폼별 실행 결과와 커버리지는 아직 기록하지 못합니다.</td></tr>
+      <tr><th scope="row">확장</th><td>캐시를 서버 메모리에 두어 지금은 서버 한 대를 전제로 합니다. 여러 대로 늘리려면 바뀌는 값의 저장소를 데이터베이스로 옮겨야 합니다.</td></tr>
+    </tbody></table>
+  </section>
+</main>
+<nav class="pager" aria-label="이전과 다음 페이지"><a class="prev" href="cases.html"><small>이전</small>쓰면서 드러난 문제</a><span></span></nav>
+<footer>화면은 Product Hub에 예시 프로젝트를 넣어 찍었습니다. 모아마켓과 등장인물은 가상입니다. 설계 · 개발 하태현, <a href="https://github.com/HTHstudy">GitHub</a></footer>
+</div>
+</div>
+</body>
+</html>

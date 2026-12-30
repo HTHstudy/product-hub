@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>구조와 싱크 계산 | Product Hub</title>
+<meta name="description" content="기획자, BE, FE의 산출물을 하나의 명세로 잇고, 명세가 바뀌면 담당자의 Claude Code가 바뀐 만큼 코드에 반영하게 하는 협업 도구">
+<meta property="og:title" content="구조와 싱크 계산 | Product Hub">
+<meta property="og:description" content="기획자, BE, FE의 산출물을 하나의 명세로 잇고, 명세가 바뀌면 담당자의 Claude Code가 바뀐 만큼 코드에 반영하게 하는 협업 도구">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://hthstudy.github.io/product-hub/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/fonts/pretendard.css">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">본문으로</a>
+<div class="shell">
+<aside class="sidebar">
+<a class="brand" href="index.html">Product Hub</a>
+<nav aria-label="전체 메뉴"><p>제품</p><ul><li><a href="index.html">소개</a></li><li><a href="why.html">AI가 바꾼 개발 과정</a></li><li><a href="roles.html">역할별로 달라진 일</a></li></ul><p>기능</p><ul><li><a href="planning.html">기획</a></li><li><a href="build.html">구현</a></li><li><a href="collab.html">협업</a></li><li><a href="claude.html">Claude Code로 일하기</a></li><li><a href="mcp.html">MCP 도구</a></li><li><a href="start.html">시작하기와 FAQ</a></li></ul><p>만든 이야기</p><ul><li><a href="origin.html">명세로 정하기까지</a></li><li><a href="template.html">웹 템플릿과 하네스</a></li><li><a href="architecture.html" aria-current="page">구조와 싱크 계산</a></li><li><a href="decisions.html">설계 판단</a></li><li><a href="speed.html">14초를 1초로</a></li><li><a href="cases.html">쓰면서 드러난 문제</a></li><li><a href="quality.html">품질과 남은 일</a></li></ul></nav>
+<p class="by">설계 · 개발 하태현<br><a href="https://github.com/HTHstudy">GitHub</a></p>
+</aside>
+<details class="mobile-nav"><summary><b>Product Hub</b><span>만든 이야기: 구조와 싱크 계산</span></summary><nav aria-label="전체 메뉴"><p>제품</p><ul><li><a href="index.html">소개</a></li><li><a href="why.html">AI가 바꾼 개발 과정</a></li><li><a href="roles.html">역할별로 달라진 일</a></li></ul><p>기능</p><ul><li><a href="planning.html">기획</a></li><li><a href="build.html">구현</a></li><li><a href="collab.html">협업</a></li><li><a href="claude.html">Claude Code로 일하기</a></li><li><a href="mcp.html">MCP 도구</a></li><li><a href="start.html">시작하기와 FAQ</a></li></ul><p>만든 이야기</p><ul><li><a href="origin.html">명세로 정하기까지</a></li><li><a href="template.html">웹 템플릿과 하네스</a></li><li><a href="architecture.html" aria-current="page">구조와 싱크 계산</a></li><li><a href="decisions.html">설계 판단</a></li><li><a href="speed.html">14초를 1초로</a></li><li><a href="cases.html">쓰면서 드러난 문제</a></li><li><a href="quality.html">품질과 남은 일</a></li></ul></nav></details>
+<div class="content">
+<main id="main" class="page page-architecture">
+  <section id="structure">
+    <h1>전체 구조</h1>
+    <p class="lead">명세의 원본은 Product Hub가, 코드와 산출물 파일은 GitHub가 맡습니다. 둘 사이에서 코드를 고치는 것은 언제나 사람의 컴퓨터에 있는 Claude Code입니다.</p>
+    <div class="arch">
+      <div class="box"><h3>구성원의 컴퓨터</h3><ul><li>브라우저<span>명세 확인, 확정, 피드백</span></li><li>Claude Code<span>명세 작성, 코드 반영</span></li></ul></div>
+      <div class="wire">REST · MCP</div>
+      <div class="box"><h3>Product Hub</h3><ul><li>웹 Next.js<span>화면, 로그인</span></li><li>서버 NestJS<span>확정 규칙, 싱크 계산, MCP 도구</span></li><li>MySQL<span>명세 원본, 리비전, 이력</span></li></ul></div>
+      <div class="wire">GitHub App</div>
+      <div class="box"><h3>GitHub</h3><ul><li>루트 레포<span>프로토타입, 스토리보드</span></li><li>서비스 레포<span>코드, producthub.lock</span></li></ul></div>
+    </div>
+  </section>
+  <section id="sync">
+    <h2>“싱크 필요”를 계산하는 방법</h2>
+    <p class="lead">단순히 최신 번호와 비교하면 오타 수정에도 모든 레포에 알림이 갑니다. 그래서 변경마다 등급을 두고, 구현이 필요한 가장 최근 리비전과 레포의 버전을 비교합니다.</p>
+    <div class="scroll" tabindex="0" role="region" aria-label="싱크 계산 예시"><table class="table">
+      <thead><tr><th scope="col">POL-04의 변경</th><th scope="col">등급</th><th scope="col">r4까지 구현한 레포</th><th scope="col">r5까지 구현한 레포</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">r5 확정<small>무료 배송 기준 3만원 → 5만원</small></th><td>구현 필요</td><td><span class="pill need">싱크 필요</span></td><td><span class="pill ok">최신</span></td></tr>
+        <tr><th scope="row">r6 확정<small>설명 문장의 오타 수정</small></th><td>문서만</td><td><span class="pill need">싱크 필요</span></td><td><span class="pill ok">최신</span></td></tr>
+        <tr><th scope="row">r7 제안<small>제주 지역 예외 추가, 확정 전</small></th><td>구현 필요</td><td><span class="pill need">싱크 필요</span></td><td><span class="pill ok">최신</span></td></tr>
+      </tbody></table></div>
+    <ol class="seq">
+      <li><strong>변경 제안</strong><span>기준 리비전과 등급을 함께 올립니다. 그사이 다른 변경이 먼저 확정됐다면 새 기준으로 다시 올려야 합니다.</span></li>
+      <li><strong>확정</strong><span>역할에 따라 바로 확정되거나 승인을 거칩니다. 확정된 리비전만 싱크 계산에 들어갑니다.</span></li>
+      <li><strong>영향 계산</strong><span>그 항목에 의존하는 레포를 찾습니다. 앱은 맡은 화면과 연결된 명세, 서버는 모든 정책과 맡은 API를 기본으로 따라갑니다.</span></li>
+      <li><strong>반영</strong><span>담당자의 Claude Code가 차이만 받아 코드를 고치고, lock 파일을 같은 PR에 넣습니다.</span></li>
+      <li><strong>확인</strong><span>기본 브랜치에 머지된 lock 파일만 믿습니다. PR을 연 것만으로는 최신이 되지 않습니다.</span></li>
+    </ol>
+  </section>
+</main>
+<nav class="pager" aria-label="이전과 다음 페이지"><a class="prev" href="template.html"><small>이전</small>웹 템플릿과 하네스</a><a class="next" href="decisions.html"><small>다음</small>설계 판단</a></nav>
+<footer>화면은 Product Hub에 예시 프로젝트를 넣어 찍었습니다. 모아마켓과 등장인물은 가상입니다. 설계 · 개발 하태현, <a href="https://github.com/HTHstudy">GitHub</a></footer>
+</div>
+</div>
+</body>
+</html>
